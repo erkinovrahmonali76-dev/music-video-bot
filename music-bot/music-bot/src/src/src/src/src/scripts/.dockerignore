@@ -1,3 +1,11 @@
-node_modules
 .git
+.gitignore
 .env
+.env.*
+!.env.example
+node_modules
+bun.lock
+*.log
+.tmp
+.temp
+downloads
