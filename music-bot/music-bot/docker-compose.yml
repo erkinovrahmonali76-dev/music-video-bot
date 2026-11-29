@@ -2,12 +2,22 @@ services:
   bot:
     build: .
     container_name: musiqa-bot
-    restart: unless-stopped   # server qayta yuklansa ham o'zi ko'tariladi
-    env_file: [.env]
+    restart: unless-stopped
+    env_file:
+      - .env
     volumes:
-      - ytdlp-bin:/app/.bin   # yt-dlp yangilanishi saqlanadi
+      - ytdlp-bin:/app/.bin
+      - bot-data:/app/data
+    environment:
+      NODE_ENV: production
+      TZ: Asia/Tashkent
+    init: true
     logging:
       driver: json-file
-      options: { max-size: "10m", max-file: "3" }
+      options:
+        max-size: "10m"
+        max-file: "3"
+
 volumes:
   ytdlp-bin:
+  bot-data:
